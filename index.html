@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>1 Year of Love</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 40px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .line {
+      font-size: 1.8em;
+      margin: 10px 0;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1.5s ease forwards;
+    }
+
+    .final {
+      font-size: 2.2em;
+      margin-top: 40px;
+      color: #fff;
+      text-shadow: 0 0 15px #ff1493;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff69b4; }
+      to { text-shadow: 0 0 25px #ff1493; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <h1>1 Year 💍</h1>
+  <div class="line" style="animation-delay:0.5s;">12 Months 🥰</div>
+  <div class="line" style="animation-delay:1s;">365 Days 😚</div>
+  <div class="line" style="animation-delay:1.5s;">8760 Hours ☺️</div>
+  <div class="line" style="animation-delay:2s;">525600 Minutes 💘</div>
+  <div class="line" style="animation-delay:2.5s;">31536000 Seconds 💘💞</div>
+  <div class="line" style="animation-delay:3s;">Every Day 🤍</div>
+  <div class="line" style="animation-delay:3.5s;">Every Night 💝</div>
+  <div class="line" style="animation-delay:4s;">Every Time ❄️🥳</div>
+  <div class="final" style="animation-delay:5s;">I always love you 🌷🦋💗</div>
+  <div class="final" style="animation-delay:5.5s;">💓💘 💙🤍</div>
+
+  <script>
+    // Simple Fireworks Effect
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createFirework(x, y) {
+      const count = 100;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          vx: random(-3, 3),
+          vy: random(-3, 3),
+          alpha: 1,
+          radius: random(2, 4),
+          color: `hsl(${random(0,360)},100%,50%)`
+        });
+      }
+    }
+
+    function update() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.01;
+        if (p.alpha <= 0) particles.splice(i, 1);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(update);
+    }
+
+    canvas.addEventListener('click', e => {
+      createFirework(e.clientX, e.clientY);
+    });
+
+    setInterval(() => {
+      createFirework(random(0, canvas.width), random(0, canvas.height/2));
+    }, 2000);
+
+    update();
+  </script>
+</body>
+</html>
